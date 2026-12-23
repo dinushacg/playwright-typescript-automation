@@ -6,6 +6,13 @@ import { ResultPage } from '../../src/pages/ResultPage';
 
 test ('Page Object Model Test in Palywright', async ({ page }) => {
 
+    await page.setViewportSize({
+        width: 640,
+        height:480,
+    }),
+
+    console.log('Test execution started...');
+
     // Create object of homepage
     const homePage = new HomePage(page);
     await homePage.goToURL();

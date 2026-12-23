@@ -16,11 +16,11 @@ export default defineConfig({
 
   outputDir: './test-results',
 
-  globalTimeout : 60 * 60 * 1000,
+  globalTimeout: 60 * 60 * 1000,
 
-  timeout  : 2 * 60 * 1000,
-  expect : {
-    timeout :10000
+  timeout: 2 * 60 * 1000,
+  expect: {
+    timeout: 10000
   },
   /* Run tests in files in parallel */
   fullyParallel: true,
@@ -30,28 +30,31 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
   //workers: process.env.CI ? 1 : undefined,
-  workers : process.env.CI ? 1 : 4,
+  workers: process.env.CI ? 1 : 4,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: [
     ['html'],
     ['list'],
     //['dot'],
-    ['json', {outputFile : 'json-test-report.json'}],
-    ['junit', {outputFile : 'junit-test-report.xml'}], 
-    ['allure-playwright'], 
+    ['json', { outputFile: 'json-test-report.json' }],
+    ['junit', { outputFile: 'junit-test-report.xml' }],
+    ['allure-playwright'],
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
-  
-  testIdAttribute : 'data-tab-item',
-  video : 'on',
-  screenshot : 'on', 
-  headless : false,  
+
+    testIdAttribute: 'data-tab-item',
+    video: 'on',
+    screenshot: 'on',
+    headless: false,
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on',
-    actionTimeout : 10000,
+    actionTimeout: 10000,
+    // launchOptions: {
+    //   args: ['--start-maximized']
+    // },
   },
 
   /* Configure projects for major browsers */
@@ -88,7 +91,11 @@ export default defineConfig({
     // },
     {
       name: 'Google Chrome',
-      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+      use: { 
+        ...devices['Desktop Chrome'], 
+        channel: 'chrome',
+        // viewport : {width:1536, height:864},
+      },
     },
   ],
 
