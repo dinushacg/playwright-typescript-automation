@@ -2,12 +2,15 @@ import { test as base } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
 import { ResultPage } from '../pages/ResultPage';
 import { PlaylistPage } from '../pages/PlaylistPage';
+import { loadTestData } from '../utils/JsonHelper';
+import { TestData } from '../interface/Module1TestData.interface';
 
 export const test = base.extend<{
     saveLogs: void;
     homePage: HomePage;
     resultPage: ResultPage;
     playlistPage: PlaylistPage;
+    testData: TestData;
 }>({
     saveLogs: [async ({ }, use) => {
         console.log('Global before is running...');
@@ -32,6 +35,10 @@ export const test = base.extend<{
         const playlistPage = new PlaylistPage(page);
         await use(playlistPage);
     },
+    testData: async ({ }, use) => {
+        const data = await loadTestData();
+        await use(data);
+    }
 });
 
 export { expect } from '@playwright/test';
