@@ -10,8 +10,10 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.10",
-    "allure-playwright": "^3.16.0"
+    "@types/node": "^26.6.12",
+    "allure-playwright": "^3.16.0",
+    "ts-node": "^10.9.2",
+    "typescript": "5.9"
   },
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
